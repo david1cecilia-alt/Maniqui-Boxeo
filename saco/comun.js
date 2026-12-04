@@ -2,6 +2,7 @@
 // juego.js importa de aquí y monta encima el juego.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { MeshoptDecoder } from './vendor/meshoptimizer/meshopt_decoder.mjs';
 
 const aviso = document.getElementById('aviso');
 const fallo = msg => { aviso.textContent = msg; aviso.hidden = false; };
@@ -461,28 +462,10 @@ function aireSonido() {
 }
 
 // ------------------------------------------------------------------ modelos
-const loader = new GLTFLoader();
-// .glb directo; .json = glTF con el binario en base64 (donde no se pueden servir .glb): se rehace el GLB en memoria
-// y se le pasa al loader, sin que pida URLs data: (las bloquean algunos visores)
+// fuerte.glb va comprimido con meshopt y texturas WebP (ver herramientas/convertir.mjs); el decodificador está en vendor/
+const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
 async function leerModelo(archivo) {
-  if (archivo.endsWith('.glb')) return loader.loadAsync(archivo);
-  const r = await fetch(archivo);
-  if (!r.ok) throw new Error(`${archivo} (${r.status})`);
-  const j = await r.json();
-  const uri = j.buffers[0].uri; delete j.buffers[0].uri;
-  const b64 = atob(uri.slice(uri.indexOf(',') + 1));
-  const bin = new Uint8Array(b64.length);
-  for (let i = 0; i < b64.length; i++) bin[i] = b64.charCodeAt(i);
-  let js = new TextEncoder().encode(JSON.stringify(j));
-  const pad = n => (4 - (n % 4)) % 4;
-  const jl = js.length + pad(js.length), bl = bin.length + pad(bin.length);
-  const glb = new ArrayBuffer(12 + 8 + jl + 8 + bl), dv = new DataView(glb), u8 = new Uint8Array(glb);
-  dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, glb.byteLength, true);
-  dv.setUint32(12, jl, true); dv.setUint32(16, 0x4E4F534A, true);
-  u8.set(js, 20); u8.fill(0x20, 20 + js.length, 20 + jl);
-  dv.setUint32(20 + jl, bl, true); dv.setUint32(24 + jl, 0x004E4942, true);
-  u8.set(bin, 28 + jl);
-  return loader.parseAsync(glb, '');
+  return loader.loadAsync(archivo);
 }
 
 function hueso(root, n) { return root.getObjectByName('mixamorig' + n); }

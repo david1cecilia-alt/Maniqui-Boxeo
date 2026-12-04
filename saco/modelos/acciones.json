@@ -2,7 +2,7 @@
  "modelos": {
   "fuerte": {
    "titulo": "Fuerte",
-   "archivo": "modelos/fuerte.json"
+   "archivo": "modelos/fuerte.glb"
   }
  },
  "acciones": {
