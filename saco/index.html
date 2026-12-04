@@ -3,7 +3,7 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* Juego a pantalla completa: escena 3D detrás, marcador arriba a la izquierda, mini menú de modelo arriba a la
+/* Juego a pantalla completa: escena 3D detrás, marcador arriba a la izquierda, sonido y distancia arriba a la
    derecha, teclas abajo (mandos táctiles en el móvil). Un solo aspecto oscuro de gimnasio, a propósito. */
 :root{
   --fondo:#15171a; --panel:rgba(20,22,25,.78); --linea:rgba(255,255,255,.12); --texto:#eeeae4; --suave:#a7a199;
@@ -19,12 +19,7 @@ html,body{height:100%;margin:0;background:var(--fondo);color:var(--texto);font-f
 .dato b{display:block;font:700 1.45rem/1 var(--f-disp);letter-spacing:.02em}
 .dato span{font:500 .62rem var(--f-mono);color:var(--suave);text-transform:uppercase;letter-spacing:.08em}
 .dato.combo b{color:var(--ambar)}
-/* mini menú de 3 opciones, pequeño, arriba a la derecha */
-.modelos{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));display:flex;
-  background:var(--panel);border:1px solid var(--linea);border-radius:999px;padding:3px;gap:2px;backdrop-filter:blur(4px)}
-.modelos button{font:600 .72rem var(--f-body);color:var(--suave);background:transparent;border:0;border-radius:999px;padding:5px 10px;cursor:pointer}
-.modelos button[aria-pressed="true"]{background:var(--texto);color:var(--fondo)}
-.modelos button:focus-visible,.boton:focus-visible,.sonido:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
+.boton:focus-visible,.sonido:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
 .sonido{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);right:max(14px,env(safe-area-inset-right,0px));font:500 .68rem var(--f-mono);
   color:var(--suave);background:var(--panel);border:1px solid var(--linea);border-radius:999px;padding:4px 10px;cursor:pointer}
 .distancia{top:calc(env(safe-area-inset-top,0px) + 46px);right:max(14px,env(safe-area-inset-right,0px));font:500 .7rem var(--f-mono);color:var(--suave);
@@ -54,76 +49,24 @@ html,body{height:100%;margin:0;background:var(--fondo);color:var(--texto);font-f
 .boton.activo{background:var(--ambar);color:#1b1408}
 .boton.rojo{border-color:rgba(216,53,46,.6)}
 
-/* selector de modo, arriba en el centro */
-.modos{position:fixed;top:calc(env(safe-area-inset-top,0px) + 12px);left:50%;transform:translateX(-50%);display:flex;z-index:5;
-  background:var(--panel);border:1px solid var(--linea);border-radius:999px;padding:3px;gap:2px;backdrop-filter:blur(4px)}
-.modos button{font:600 .74rem var(--f-body);color:var(--suave);background:transparent;border:0;border-radius:999px;padding:5px 14px;cursor:pointer}
-.modos button[aria-pressed="true"]{background:var(--texto);color:var(--fondo)}
-.modos button:focus-visible{outline:2px solid var(--ambar);outline-offset:2px}
 @media (max-width:640px){
-  body[data-modo="saco"] .modos{left:auto;right:max(14px,env(safe-area-inset-right,0px));transform:none;top:calc(env(safe-area-inset-top,0px) + 46px)}
-  body[data-modo="saco"] .distancia{top:calc(env(safe-area-inset-top,0px) + 84px);max-width:calc(50vw - 24px);box-sizing:border-box}
-  body[data-modo="saco"] .marcador{max-width:calc(50vw - 20px)}
-  body[data-modo="saco"] .dato{min-width:0;padding:5px 8px}
-  body[data-modo="saco"] .dato span{letter-spacing:.04em}
+  .distancia{max-width:calc(50vw - 24px);box-sizing:border-box}
+  .marcador{max-width:calc(50vw - 20px)}
+  .dato{min-width:0;padding:5px 8px}
+  .dato span{letter-spacing:.04em}
 }
-body[data-modo="saco"] [data-modo="versus"],body[data-modo="versus"] [data-modo="saco"],body:not([data-modo]) [data-modo]{display:none!important}
-/* versus: marcador arriba (J1 · reloj · J2), línea en medio, ayuda abajo en cada mitad y carteles en el centro */
-.vs{position:fixed;z-index:2;top:calc(env(safe-area-inset-top,0px) + 52px);left:max(14px,env(safe-area-inset-left,0px));right:max(14px,env(safe-area-inset-right,0px));
-  display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:start;pointer-events:none;font-variant-numeric:tabular-nums}
-.vs-jug{background:var(--panel);border:1px solid var(--linea);border-radius:8px;padding:8px 10px 9px;backdrop-filter:blur(4px);width:100%;max-width:440px;box-sizing:border-box}
-.vs-jug.der{justify-self:end}
-.vs-nombre{display:flex;align-items:baseline;gap:8px;margin-bottom:6px}
-.vs-jug.der .vs-nombre{flex-direction:row-reverse}
-.vs-nombre b{font:700 1.35rem/1 var(--f-disp);letter-spacing:.03em}
-.vs-nombre span{font:500 .62rem var(--f-mono);color:var(--suave);text-transform:uppercase;letter-spacing:.08em}
-.vs-nombre em{font:700 1rem/1 var(--f-disp);color:var(--ambar);font-style:normal;text-transform:uppercase;letter-spacing:.04em}
-.vs-nombre .num{margin-left:auto;font:500 .78rem var(--f-mono);color:var(--texto)}
-.vs-jug.der .vs-nombre .num{margin-left:0;margin-right:auto}
-.barra{position:relative;height:13px;border-radius:3px;background:rgba(255,255,255,.08);overflow:hidden}
-.barra i,.barra u{position:absolute;inset:0;transform-origin:left;will-change:transform}
-.vs-jug.der .barra i,.vs-jug.der .barra u{transform-origin:right}
-.barra.vida u{background:rgba(255,240,220,.55)}
-.barra.vida i{background:var(--verde)}
-.barra.vida.bajo i{background:var(--rojo)}
-.barra.aguante{height:6px;margin-top:5px}
-.barra.aguante i{background:var(--ambar)}
-.barra.aguante.bajo i{background:var(--rojo);animation:parpadeo .6s steps(2) infinite}
-@keyframes parpadeo{50%{opacity:.35}}
-.vs-leyenda{display:flex;gap:12px;font:500 .56rem var(--f-mono);color:var(--suave);text-transform:uppercase;letter-spacing:.08em;margin-top:3px}
-.vs-jug.der .vs-leyenda{justify-content:flex-end}
-.vs-leyenda .pt{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px;vertical-align:-1px}
-.pt.v{background:var(--verde)}.pt.a{background:var(--ambar)}
-.vs-reloj{text-align:center;background:var(--panel);border:1px solid var(--linea);border-radius:8px;padding:6px 14px;backdrop-filter:blur(4px)}
-.vs-reloj b{display:block;font:700 2rem/1 var(--f-disp)}
-.vs-reloj b.poco{color:var(--rojo)}
-.vs-reloj span{font:500 .6rem var(--f-mono);color:var(--suave);text-transform:uppercase;letter-spacing:.08em}
-.vs-linea{position:fixed;top:0;bottom:0;left:50%;width:2px;margin-left:-1px;background:#0b0a09;pointer-events:none}
-.vs-ayuda{position:fixed;bottom:calc(env(safe-area-inset-bottom,0px) + 12px);width:calc(50vw - 28px);box-sizing:border-box;display:flex;flex-wrap:wrap;justify-content:center;gap:4px 12px;
-  background:var(--panel);border:1px solid var(--linea);border-radius:8px;padding:8px 12px;font:400 .7rem var(--f-mono);color:var(--suave);pointer-events:none;transition:opacity .4s}
-.vs-ayuda.izq{left:14px}.vs-ayuda.der{right:14px}
-.vs-ayuda b{font:700 .9rem/1 var(--f-disp);width:100%;text-align:center;letter-spacing:.04em}
-.vs-ayuda kbd{font:500 .68rem var(--f-mono);color:var(--texto);border:1px solid var(--linea);border-bottom-width:2px;border-radius:4px;padding:0 5px;margin-right:4px}
-.peleando .vs-ayuda{opacity:0}
-.vs-cartel{position:fixed;inset:0;display:grid;place-items:center;pointer-events:none}
-.vs-cartel>div{background:rgba(14,12,11,.84);border:1px solid var(--linea);border-radius:12px;padding:22px 32px;text-align:center;max-width:min(560px,90vw)}
-.vs-cartel h2{font:700 3.2rem/1 var(--f-disp);text-transform:uppercase;letter-spacing:.04em;margin:0 0 10px}
-.vs-cartel p{margin:4px 0;color:var(--suave);line-height:1.5}
-.vs-cartel p:empty{display:none}
-.vs-cartel kbd{font:500 .8rem var(--f-mono);color:var(--texto);border:1px solid var(--linea);border-bottom-width:2px;border-radius:4px;padding:1px 6px}
-.vs-cartel .pie{margin-top:12px;color:var(--texto)}
-@media (prefers-reduced-motion:reduce){.texto-golpe{animation-duration:.01s}.barra.aguante.bajo i{animation:none}}
+@media (prefers-reduced-motion:reduce){.texto-golpe{animation-duration:.01s}}
 </style>
 <canvas id="escena" aria-label="Escena: boxeador y saco"></canvas>
-<div class="hud marcador" aria-live="polite" data-modo="saco">
+<div class="hud marcador" aria-live="polite">
   <div class="dato"><b id="golpes">0</b><span>golpes</span></div>
   <div class="dato combo"><b id="combo">0</b><span>combo</span></div>
   <div class="dato"><b id="mejor">0</b><span>mejor combo</span></div>
   <div class="dato"><b id="ritmo">0</b><span>golpes/min</span></div>
 </div>
 <button type="button" class="sonido" id="sonido" aria-pressed="true">Sonido: sí</button>
-<div class="hud distancia" id="distancia" data-modo="saco">distancia —</div>
-<div class="hud teclas" data-modo="saco">
+<div class="hud distancia" id="distancia">distancia —</div>
+<div class="hud teclas">
   <span><kbd>W A S D</kbd>moverte (doble toque: paso rápido)</span>
   <span><kbd>J</kbd>jab <kbd>K</kbd>recto</span>
   <span><kbd>U</kbd><kbd>I</kbd>crochets</span>
@@ -133,42 +76,7 @@ body[data-modo="saco"] [data-modo="versus"],body[data-modo="versus"] [data-modo=
   <span><kbd>Espacio</kbd>+dirección esquiva (<kbd>S</kbd> agacharse)</span><span><kbd>Q</kbd>ballesteo</span>
   <span><kbd>H</kbd>saludo</span>
 </div>
-<nav class="modos" aria-label="Modo de juego">
-  <button type="button" data-ir="saco">Saco</button>
-  <button type="button" data-ir="versus">Versus</button>
-</nav>
-<div class="vs" data-modo="versus" aria-live="off">
-  <div class="vs-jug">
-    <div class="vs-nombre"><b style="color:#d8352e">J1</b><span id="vs-modelo0">Fuerte</span><em id="vs-combo0"></em><span class="num" id="vs-num0">150</span></div>
-    <div class="barra vida"><u id="vs-rastro0"></u><i id="vs-vida0"></i></div>
-    <div class="barra aguante"><i id="vs-ag0"></i></div>
-    <div class="vs-leyenda"><span><i class="pt v"></i>vida</span><span><i class="pt a"></i>aguante</span></div>
-  </div>
-  <div class="vs-reloj"><b id="vs-tiempo">1:30</b><span id="vs-asalto">Asalto 1/3</span></div>
-  <div class="vs-jug der">
-    <div class="vs-nombre"><b style="color:#3f74c9">J2</b><span id="vs-modelo1">Delgado</span><em id="vs-combo1"></em><span class="num" id="vs-num1">150</span></div>
-    <div class="barra vida"><u id="vs-rastro1"></u><i id="vs-vida1"></i></div>
-    <div class="barra aguante"><i id="vs-ag1"></i></div>
-    <div class="vs-leyenda"><span><i class="pt v"></i>vida</span><span><i class="pt a"></i>aguante</span></div>
-  </div>
-</div>
-<div class="vs-linea" data-modo="versus"></div>
-<div class="vs-ayuda izq" data-modo="versus">
-  <b style="color:#d8352e">J1</b>
-  <span><kbd>W A S D</kbd>moverte (doble toque: paso rápido)</span>
-  <span><kbd>J</kbd>jab <kbd>K</kbd>recto</span><span><kbd>U</kbd><kbd>I</kbd>crochets</span><span><kbd>N</kbd><kbd>M</kbd>ganchos</span>
-  <span><kbd>⇧ izq.</kbd>+golpe al cuerpo</span><span><kbd>E</kbd>cobertura (mantener)</span><span><kbd>L</kbd>parada</span>
-  <span><kbd>Espacio</kbd>+dirección esquiva</span>
-</div>
-<div class="vs-ayuda der" data-modo="versus">
-  <b style="color:#3f74c9">J2</b>
-  <span><kbd>← ↑ → ↓</kbd>moverte (doble toque: paso rápido)</span>
-  <span><kbd>Num 4</kbd>jab <kbd>Num 5</kbd>recto</span><span><kbd>Num 7</kbd><kbd>8</kbd>crochets</span><span><kbd>Num 1</kbd><kbd>2</kbd>ganchos</span>
-  <span><kbd>Num +</kbd>+golpe al cuerpo</span><span><kbd>Num .</kbd>cobertura (mantener)</span><span><kbd>Num 6</kbd>parada</span>
-  <span><kbd>Num 0</kbd>+flecha esquiva</span>
-</div>
-<div class="vs-cartel" id="vs-cartel" data-modo="versus" hidden><div><h2 id="vs-cartel-t"></h2><p id="vs-cartel-p"></p><p class="pie" id="vs-cartel-pie"></p></div></div>
-<div class="tactil" data-modo="saco">
+<div class="tactil">
   <div class="palanca" id="palanca"><i></i></div>
   <div class="botones">
     <button class="boton rojo" data-golpe="jab">1<small>jab</small></button>
@@ -193,18 +101,7 @@ body[data-modo="saco"] [data-modo="versus"],body[data-modo="versus"] [data-modo=
 }}
 </script>
 <script type="module">
-// el modo va en el #: sin nada, saco libre; #versus, dos jugadores. Cambiar de modo recarga la página
-const modo = location.hash === '#versus' ? 'versus' : 'saco';
-document.body.dataset.modo = modo;
-document.querySelectorAll('.modos button').forEach(b => {
-  b.setAttribute('aria-pressed', String(b.dataset.ir === modo));
-  b.addEventListener('click', () => {
-    if (b.dataset.ir === modo) return;
-    history.replaceState(null, '', b.dataset.ir === 'versus' ? '#versus' : location.pathname + location.search);
-    location.reload();
-  });
-});
-import(modo === 'versus' ? './versus.js' : './juego.js').catch(e => {
+import('./juego.js').catch(e => {
   const a = document.getElementById('aviso'); a.hidden = false; a.textContent = 'Error: ' + (e && e.message || e);
 });
 </script>

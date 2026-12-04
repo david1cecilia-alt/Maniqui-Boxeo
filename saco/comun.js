@@ -1,5 +1,5 @@
-// Parte común de los dos modos (saco libre y versus): gimnasio, ring, luces, polvo, chispas, sonido y carga de modelos.
-// Cada modo (juego.js, versus.js) importa de aquí y monta encima lo suyo.
+// Escena del saco libre: gimnasio, ring, luces, polvo, chispas, sonido y carga del modelo.
+// juego.js importa de aquí y monta encima el juego.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 

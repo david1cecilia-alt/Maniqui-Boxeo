@@ -455,7 +455,6 @@ async function cargar(m) {
   jug.accion = null; jug.cola = null; jug.golpeado = true;
   anillo.geometry.dispose();
   anillo.geometry = new THREE.RingGeometry(jug.alcance - 0.015, jug.alcance + 0.015, 96);
-  document.querySelectorAll('.modelos button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.modelo === m)));
   aviso.hidden = true;
   lanzar('saludo');   // entrada
 }
@@ -643,7 +642,6 @@ $('cuerpo').addEventListener('pointerdown', e => {
   e.preventDefault(); cuerpoTactil = !cuerpoTactil;
   e.currentTarget.classList.toggle('activo', cuerpoTactil); e.currentTarget.setAttribute('aria-pressed', String(cuerpoTactil));
 });
-document.querySelectorAll('.modelos button').forEach(b => b.addEventListener('click', () => { if (b.dataset.modelo !== jug.modelo) cargar(b.dataset.modelo); b.blur(); }));
 $('sonido').addEventListener('click', e => {
   sonido.on = !sonido.on; e.currentTarget.textContent = `Sonido: ${sonido.on ? 'sí' : 'no'}`;
   e.currentTarget.setAttribute('aria-pressed', String(sonido.on)); e.currentTarget.blur();
@@ -790,6 +788,6 @@ function bucle() {
   requestAnimationFrame(bucle);
 }
 
-const inicial = 'fuerte';   // el modelo del juego: Fuerte
 bucle();
-cargar(inicial).catch(err => fallo('No se pudo cargar el modelo: ' + err.message));
+cargar('fuerte')   // el único modelo del juego: Fuerte
+  .catch(err => fallo('No se pudo cargar el modelo: ' + err.message));

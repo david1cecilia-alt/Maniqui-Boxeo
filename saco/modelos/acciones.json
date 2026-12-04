@@ -3,10 +3,6 @@
   "fuerte": {
    "titulo": "Fuerte",
    "archivo": "modelos/fuerte.json"
-  },
-  "delgado": {
-   "titulo": "Delgado",
-   "archivo": "modelos/delgado.json"
   }
  },
  "acciones": {
