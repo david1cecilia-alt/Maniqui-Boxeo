@@ -1,0 +1,219 @@
+{
+ "modelos": {
+  "fuerte": {
+   "titulo": "Fuerte",
+   "archivo": "modelos/fuerte.json"
+  },
+  "delgado": {
+   "titulo": "Delgado",
+   "archivo": "modelos/delgado.json"
+  }
+ },
+ "acciones": {
+  "saludo": {
+   "app": "0 Saludo (entrada)",
+   "clave": 42,
+   "f0": 1,
+   "f1": 64
+  },
+  "jab": {
+   "app": "1 Jab",
+   "clave": 16,
+   "f0": 1,
+   "f1": 53
+  },
+  "recto": {
+   "app": "2 Recto",
+   "clave": 21,
+   "f0": 1,
+   "f1": 65
+  },
+  "crochet_adelantado": {
+   "app": "3 Crochet adelantado",
+   "clave": 16,
+   "f0": 1,
+   "f1": 61
+  },
+  "crochet_trasero": {
+   "app": "4 Crochet trasero",
+   "clave": 11,
+   "f0": 1,
+   "f1": 31
+  },
+  "gancho_adelantado": {
+   "app": "5 Gancho adelantado",
+   "clave": 20,
+   "f0": 1,
+   "f1": 67
+  },
+  "gancho_trasero": {
+   "app": "6 Gancho trasero",
+   "clave": 14,
+   "f0": 1,
+   "f1": 30
+  },
+  "jab_cuerpo": {
+   "app": "7 Jab al cuerpo",
+   "clave": 16,
+   "f0": 1,
+   "f1": 53
+  },
+  "recto_cuerpo": {
+   "app": "8 Recto al cuerpo",
+   "clave": 21,
+   "f0": 1,
+   "f1": 65
+  },
+  "crochet_adelantado_cuerpo": {
+   "app": "9 Crochet adelantado al cuerpo",
+   "clave": 16,
+   "f0": 1,
+   "f1": 61
+  },
+  "crochet_trasero_cuerpo": {
+   "app": "10 Crochet trasero al cuerpo",
+   "clave": 24,
+   "f0": 1,
+   "f1": 66
+  },
+  "gancho_adelantado_cuerpo": {
+   "app": "11 Gancho adelantado al cuerpo",
+   "clave": 14,
+   "f0": 1,
+   "f1": 30
+  },
+  "gancho_trasero_cuerpo": {
+   "app": "12 Gancho trasero al cuerpo",
+   "clave": 14,
+   "f0": 1,
+   "f1": 30
+  },
+  "guardia": {
+   "app": "13 Guardia",
+   "clave": 34,
+   "f0": 1,
+   "f1": 67
+  },
+  "guardia_alt": {
+   "app": "13 Guardia (alternativa)",
+   "clave": 45,
+   "f0": 1,
+   "f1": 90
+  },
+  "bloqueo_cerrado": {
+   "app": "14 Bloqueo cerrado",
+   "clave": 14,
+   "f0": 1,
+   "f1": 28
+  },
+  "bloqueo_alto_der": {
+   "app": "15 Bloqueo alto derecho",
+   "clave": 14,
+   "f0": 1,
+   "f1": 28
+  },
+  "bloqueo_alto_izq": {
+   "app": "15 Bloqueo alto izquierdo",
+   "clave": 14,
+   "f0": 1,
+   "f1": 28
+  },
+  "bloqueo_bajo_der": {
+   "app": "16 Bloqueo bajo derecho",
+   "clave": 14,
+   "f0": 1,
+   "f1": 28
+  },
+  "bloqueo_bajo_izq": {
+   "app": "16 Bloqueo bajo izquierdo",
+   "clave": 14,
+   "f0": 1,
+   "f1": 28
+  },
+  "parada": {
+   "app": "17 Parada",
+   "clave": 7,
+   "f0": 1,
+   "f1": 18
+  },
+  "esquiva_der": {
+   "app": "18 Esquiva lateral derecha",
+   "clave": 12,
+   "f0": 1,
+   "f1": 25
+  },
+  "esquiva_izq": {
+   "app": "18 Esquiva lateral izquierda",
+   "clave": 12,
+   "f0": 1,
+   "f1": 25
+  },
+  "flexion": {
+   "app": "19 Flexión",
+   "clave": 16,
+   "f0": 1,
+   "f1": 31
+  },
+  "rueda_der": {
+   "app": "20 Rueda derecha",
+   "clave": 19,
+   "f0": 1,
+   "f1": 37
+  },
+  "rueda_izq": {
+   "app": "20 Rueda izquierda",
+   "clave": 19,
+   "f0": 1,
+   "f1": 37
+  },
+  "ballesteo": {
+   "app": "21 Ballesteo",
+   "clave": 14,
+   "f0": 1,
+   "f1": 28
+  },
+  "paso_adelante": {
+   "app": "22 Paso adelante",
+   "clave": 13,
+   "f0": 1,
+   "f1": 25
+  },
+  "paso_atras": {
+   "app": "23 Paso atrás",
+   "clave": 14,
+   "f0": 1,
+   "f1": 27
+  },
+  "paso_lateral_der": {
+   "app": "24 Paso lateral derecho",
+   "clave": 13,
+   "f0": 1,
+   "f1": 25
+  },
+  "paso_lateral_izq": {
+   "app": "24 Paso lateral izquierdo",
+   "clave": 13,
+   "f0": 1,
+   "f1": 25
+  },
+  "pivote": {
+   "app": "25 Pivote (ida y vuelta)",
+   "clave": 68,
+   "f0": 1,
+   "f1": 136
+  },
+  "pivote_der": {
+   "app": "25 Pivote derecha",
+   "clave": 19,
+   "f0": 1,
+   "f1": 38
+  },
+  "pivote_izq": {
+   "app": "25 Pivote izquierda",
+   "clave": 20,
+   "f0": 1,
+   "f1": 39
+  }
+ },
+ "fps": 30
+}

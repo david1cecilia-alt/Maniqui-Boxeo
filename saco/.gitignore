@@ -1,0 +1,5 @@
+# El .gitignore de la raíz excluye cualquier carpeta modelos/ (modelos de terceros sin licencia
+# confirmada). La de saco/ sí se sube: acciones.json y fuerte.glb, el modelo del juego.
+!modelos/
+# Dependencias de las herramientas (se instalan con npm install)
+herramientas/node_modules/
